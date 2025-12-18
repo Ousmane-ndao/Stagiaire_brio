@@ -1,0 +1,105 @@
+<div class="min-h-screen flex flex-col lg:flex-row">
+  <!-- Section gauche - Formulaire (100% sur mobile, 50% sur desktop) -->
+  <div class="w-full lg:w-1/2 flex flex-col relative bg-white">
+    <!-- Header avec retour -->
+    <div class="absolute top-0 left-0 right-0 p-4 sm:p-6 lg:p-8">
+      <div class="flex items-center">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        <span class="text-sm sm:text-base text-gray-600 font-medium">Retour à l'accueil</span>
+      </div>
+    </div>
+
+    <!-- Contenu principal centré -->
+    <div class="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-12 py-8 sm:py-12 lg:py-20">
+      <div class="w-full max-w-xs sm:max-w-sm lg:max-w-md">
+        <!-- Titre -->
+        <div class="mb-4 sm:mb-6 lg:mb-8">
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold mb-1 sm:mb-2 tracking-tight text-gray-900">Rapport</h1>
+          <p class="text-xs sm:text-sm lg:text-base leading-relaxed text-gray-500">Accédez à votre espace administrateur</p>
+        </div>
+
+        <!-- Message d'erreur -->
+        <div *ngIf="errorMessage()" class="mb-6 p-4 rounded-lg" style="background-color: #FEF2F2; border: 1px solid #FECACA; color: #DC2626;">
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            {{ errorMessage() }}
+          </div>
+        </div>
+
+        <!-- Formulaire -->
+        <form (ngSubmit)="onSubmit()" class="space-y-3 sm:space-y-4 lg:space-y-5">
+          <!-- Champ Email -->
+          <div class="space-y-1 sm:space-y-2">
+            <label for="email" class="block text-xs sm:text-sm font-medium text-gray-700">E-mail</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              [(ngModel)]="email"
+              required
+              class="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg text-xs sm:text-sm lg:text-base focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+              placeholder="admin@brio.com"
+            />
+          </div>
+
+          <!-- Champ Mot de passe -->
+          <div class="space-y-1 sm:space-y-2">
+            <label for="password" class="block text-xs sm:text-sm font-medium text-gray-700">Mot de passe</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              [(ngModel)]="password"
+              required
+              class="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg text-xs sm:text-sm lg:text-base focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+              placeholder="••••••••••"
+            />
+          </div>
+
+          <!-- Bouton de connexion -->
+          <button
+            type="submit"
+            [disabled]="isLoading()"
+            class="w-full py-2 sm:py-3 px-4 sm:px-6 font-medium text-xs sm:text-sm lg:text-base rounded-lg bg-gray-900 text-white hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors mt-3 sm:mt-4 lg:mt-6"
+          >
+            <span *ngIf="!isLoading()">Se connecter</span>
+            <span *ngIf="isLoading()">Connexion en cours...</span>
+          </button>
+
+          <!-- Lien d'inscription -->
+          <div class="text-center pt-2 sm:pt-3 lg:pt-4">
+            <p class="text-xs sm:text-sm text-gray-500">
+              Pas encore de compte ? 
+              <button type="button" (click)="onRegister()" class="font-medium text-gray-700 hover:underline">S'inscrire</button>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section droite - Image scan avec fond noir (100% sur mobile, 50% sur desktop) -->
+  <div class="w-full lg:w-1/2 flex flex-col relative overflow-hidden bg-black min-h-[50vh] lg:min-h-screen">
+    <!-- Contenu avec image scan -->
+    <div class="flex-1 flex flex-col justify-center items-center text-center p-4 sm:p-8 lg:p-16">
+      <!-- Image scan -->
+      <div class="mb-4 sm:mb-6 lg:mb-8">
+        <img 
+          src="assets/scan.png" 
+          alt="Scan QR Code" 
+          class="max-w-[200px] sm:max-w-xs lg:max-w-sm w-full h-auto rounded-lg sm:rounded-xl shadow-2xl"
+        />
+      </div>
+      
+      <!-- Texte de bienvenue -->
+      <div class="text-center px-4">
+        <h2 class="text-lg sm:text-2xl lg:text-3xl xl:text-4xl font-bold mb-2 sm:mb-3 lg:mb-4 text-white">Bienvenue sur BRIO</h2>
+        <p class="text-xs sm:text-sm lg:text-base xl:text-lg text-white leading-relaxed">Gérez vos partenaires et votre liste d'attente</p>
+      </div>
+    </div>
+  </div>
+</div>

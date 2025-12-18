@@ -1,0 +1,438 @@
+<div class="space-y-6">
+  <!-- En-tête -->
+  <div class="bg-gradient-to-r from-background to-secondary rounded-2xl p-6 shadow-lg border border-border">
+    <div class="flex items-center justify-between">
+      <!-- Côté gauche - Titre et description -->
+      <div class="flex items-center space-x-4">
+        <div class="p-3 bg-primary rounded-xl">
+          <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-foreground font-poppins tracking-tight">Tableau de bord Admin</h1>
+          <p class="text-lg text-muted font-inter">Vue d'ensemble de la plateforme</p>
+        </div>
+      </div>
+
+      <!-- Côté droit - Informations de mise à jour et bouton d'exportation -->
+      <div class="flex items-center gap-4">
+        <button 
+          (click)="exportData()"
+          class="flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors duration-200 shadow-md hover:shadow-lg"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          Exporter
+        </button>
+        <div class="text-right">
+          <p class="text-sm text-muted">Dernière mise à jour</p>
+          <p class="text-lg font-bold text-foreground">{{ getCurrentTime() }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistiques principales -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Total utilisateurs -->
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border hover:shadow-xl transition-all duration-300">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">Total utilisateurs</p>
+          <p class="text-5xl font-bold text-foreground font-poppins">{{ stats().totalUsers.toLocaleString() }}</p>
+        </div>
+        <div class="p-4 bg-blue-500 rounded-xl">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+        </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+12.5%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+
+    <!-- Utilisateurs actifs -->
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border hover:shadow-xl transition-all duration-300">
+      <div class="flex items-center justify-between">
+          <div>
+          <p class="text-base text-muted font-inter mb-2">Utilisateurs actifs</p>
+          <p class="text-5xl font-bold text-foreground font-poppins">{{ stats().activeUsers.toLocaleString() }}</p>
+        </div>
+        <div class="p-4 bg-green-500 rounded-xl">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+                </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+8.2%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+          </div>
+        </div>
+
+    <!-- Total transactions -->
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border hover:shadow-xl transition-all duration-300">
+            <div class="flex items-center justify-between">
+                <div>
+          <p class="text-base text-muted font-inter mb-2">Total transactions</p>
+          <p class="text-5xl font-bold text-foreground font-poppins">{{ stats().totalTransactions.toLocaleString() }}</p>
+                </div>
+        <div class="p-4 bg-purple-500 rounded-xl">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                  </svg>
+                </div>
+              </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+15.3%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+              </div>
+            </div>
+            
+    <!-- Revenus totaux -->
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border hover:shadow-xl transition-all duration-300">
+            <div class="flex items-center justify-between">
+                <div>
+          <p class="text-base text-muted font-inter mb-2">Revenus totaux</p>
+          <p class="text-3xl font-bold text-foreground font-poppins">{{ formatCurrency(stats().totalRevenue) }}</p>
+                </div>
+        <div class="p-4 bg-yellow-500 rounded-xl">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                  </svg>
+                </div>
+              </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+22.1%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+              </div>
+            </div>
+            
+    <!-- Nouveaux utilisateurs ce mois -->
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border hover:shadow-xl transition-all duration-300">
+            <div class="flex items-center justify-between">
+                <div>
+          <p class="text-base text-muted font-inter mb-2">Nouveaux ce mois</p>
+          <p class="text-5xl font-bold text-foreground font-poppins">{{ stats().newUsersThisMonth }}</p>
+                </div>
+        <div class="p-4 bg-indigo-500 rounded-xl">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                  </svg>
+                </div>
+              </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+18.7%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+              </div>
+            </div>
+            
+    <!-- Transactions en attente -->
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border hover:shadow-xl transition-all duration-300">
+            <div class="flex items-center justify-between">
+                <div>
+          <p class="text-base text-muted font-inter mb-2">En attente</p>
+          <p class="text-5xl font-bold text-foreground font-poppins">{{ stats().pendingTransactions }}</p>
+                </div>
+        <div class="p-4 bg-red-500 rounded-xl">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                </div>
+              </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-destructive font-semibold">-5.2%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+        </div>
+
+  <!-- Graphiques -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Graphique des utilisateurs par mois -->
+    <div class="bg-background rounded-xl p-8 shadow-lg">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="text-xl font-bold text-foreground">Utilisateurs par mois</h3>
+          <p class="text-muted mt-1">Évolution des inscriptions</p>
+        </div>
+        <div class="p-3 bg-blue-500 rounded-lg">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+          </svg>
+        </div>
+      </div>
+      
+      <!-- Graphique en courbe amélioré -->
+      <div class="relative h-80 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg p-4 border border-blue-200">
+        <!-- Axes améliorés -->
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-blue-300"></div>
+        <div class="absolute left-0 top-0 bottom-0 w-px bg-blue-300"></div>
+        
+        <!-- Courbe SVG améliorée -->
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 200">
+          <!-- Grille horizontale améliorée -->
+          <defs>
+            <pattern id="grid-dashboard" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="hsl(220 100% 95%)" stroke-width="0.5"/>
+            </pattern>
+            <!-- Gradient pour la courbe -->
+            <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:hsl(220 100% 60%);stop-opacity:1" />
+              <stop offset="100%" style="stop-color:hsl(220 100% 40%);stop-opacity:1" />
+            </linearGradient>
+            <!-- Gradient pour les points -->
+            <radialGradient id="pointGradient" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" style="stop-color:hsl(220 100% 70%);stop-opacity:1" />
+              <stop offset="100%" style="stop-color:hsl(220 100% 50%);stop-opacity:1" />
+            </radialGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid-dashboard)" />
+          
+          <!-- Zone sous la courbe -->
+          <path d="M 20 160 Q 80 140 120 120 T 200 80 T 280 60 T 360 40 L 360 200 L 20 200 Z" 
+                fill="url(#lineGradient)" 
+                fill-opacity="0.1"/>
+          
+          <!-- Courbe principale -->
+          <path d="M 20 160 Q 80 140 120 120 T 200 80 T 280 60 T 360 40" 
+                fill="none" 
+                stroke="url(#lineGradient)" 
+                stroke-width="4" 
+                stroke-linecap="round"/>
+          
+          <!-- Points sur la courbe améliorés -->
+          <circle cx="20" cy="160" r="6" fill="url(#pointGradient)" stroke="white" stroke-width="2"/>
+          <circle cx="80" cy="120" r="6" fill="url(#pointGradient)" stroke="white" stroke-width="2"/>
+          <circle cx="140" cy="100" r="6" fill="url(#pointGradient)" stroke="white" stroke-width="2"/>
+          <circle cx="200" cy="80" r="6" fill="url(#pointGradient)" stroke="white" stroke-width="2"/>
+          <circle cx="260" cy="70" r="6" fill="url(#pointGradient)" stroke="white" stroke-width="2"/>
+          <circle cx="320" cy="50" r="6" fill="url(#pointGradient)" stroke="white" stroke-width="2"/>
+          <circle cx="380" cy="40" r="6" fill="url(#pointGradient)" stroke="white" stroke-width="2"/>
+        </svg>
+        
+        <!-- Labels des mois améliorés -->
+        <div class="absolute bottom-2 left-0 right-0 flex justify-between text-xs font-medium text-blue-700">
+          <span class="bg-white px-2 py-1 rounded">Jan</span>
+          <span class="bg-white px-2 py-1 rounded">Fév</span>
+          <span class="bg-white px-2 py-1 rounded">Mar</span>
+          <span class="bg-white px-2 py-1 rounded">Avr</span>
+          <span class="bg-white px-2 py-1 rounded">Mai</span>
+          <span class="bg-white px-2 py-1 rounded">Jun</span>
+          <span class="bg-white px-2 py-1 rounded">Jul</span>
+        </div>
+        
+        <!-- Labels des valeurs améliorés -->
+        <div class="absolute left-2 top-0 bottom-0 flex flex-col justify-between text-xs font-medium text-blue-700">
+          <span class="bg-white px-2 py-1 rounded">250</span>
+          <span class="bg-white px-2 py-1 rounded">200</span>
+          <span class="bg-white px-2 py-1 rounded">150</span>
+          <span class="bg-white px-2 py-1 rounded">100</span>
+          <span class="bg-white px-2 py-1 rounded">50</span>
+          <span class="bg-white px-2 py-1 rounded">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Graphique des revenus -->
+    <div class="bg-background rounded-xl p-8 shadow-lg">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="text-xl font-bold text-foreground">Répartition des revenus</h3>
+          <p class="text-muted mt-1">Par catégorie</p>
+        </div>
+        <div class="p-3 bg-green-500 rounded-lg">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+          </svg>
+        </div>
+      </div>
+      
+      <!-- Diagramme circulaire amélioré -->
+      <div class="flex items-center justify-center">
+        <div class="relative w-56 h-56">
+          <!-- Cercle de fond amélioré -->
+          <svg class="w-full h-full transform -rotate-90 drop-shadow-lg" viewBox="0 0 100 100">
+            <defs>
+              <!-- Gradients pour chaque segment -->
+              <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#1D4ED8;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#047857;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="gradient4" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#D97706;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            
+            <!-- Segment 1: Transactions (40%) -->
+            <circle cx="50" cy="50" r="40" 
+                    fill="none" 
+                    stroke="url(#gradient1)" 
+                    stroke-width="10" 
+                    stroke-dasharray="25.13 62.83" 
+                    stroke-dashoffset="0"
+                    stroke-linecap="round"/>
+            
+            <!-- Segment 2: Récompenses (30%) -->
+            <circle cx="50" cy="50" r="40" 
+                    fill="none" 
+                    stroke="url(#gradient2)" 
+                    stroke-width="10" 
+                    stroke-dasharray="18.85 69.11" 
+                    stroke-dashoffset="-25.13"
+                    stroke-linecap="round"/>
+            
+            <!-- Segment 3: Partenaires (20%) -->
+            <circle cx="50" cy="50" r="40" 
+                    fill="none" 
+                    stroke="url(#gradient3)" 
+                    stroke-width="10" 
+                    stroke-dasharray="12.57 75.39" 
+                    stroke-dashoffset="-43.98"
+                    stroke-linecap="round"/>
+            
+            <!-- Segment 4: Autres (10%) -->
+            <circle cx="50" cy="50" r="40" 
+                    fill="none" 
+                    stroke="url(#gradient4)" 
+                    stroke-width="10" 
+                    stroke-dasharray="6.28 81.68" 
+                    stroke-dashoffset="-56.55"
+                    stroke-linecap="round"/>
+          </svg>
+          
+          <!-- Centre avec total amélioré -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center bg-white rounded-full w-20 h-20 flex items-center justify-center shadow-lg border-2 border-gray-100">
+              <div>
+                <div class="text-lg font-bold text-gray-800">125K</div>
+                <div class="text-xs text-gray-600">FCFA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Légende compacte avec icônes -->
+      <div class="mt-6">
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="flex items-center space-x-2 p-2 bg-blue-50 rounded border border-blue-200">
+            <div class="w-3 h-3 bg-gradient-to-r from-blue-500 to-blue-700 rounded-full"></div>
+            <span class="font-medium text-gray-700">Transactions</span>
+            <span class="text-gray-600">40%</span>
+            <span class="text-gray-500">50K</span>
+          </div>
+          
+          <div class="flex items-center space-x-2 p-2 bg-green-50 rounded border border-green-200">
+            <div class="w-3 h-3 bg-gradient-to-r from-green-500 to-green-700 rounded-full"></div>
+            <span class="font-medium text-gray-700">Récompenses</span>
+            <span class="text-gray-600">30%</span>
+            <span class="text-gray-500">37.5K</span>
+          </div>
+          
+          <div class="flex items-center space-x-2 p-2 bg-purple-50 rounded border border-purple-200">
+            <div class="w-3 h-3 bg-gradient-to-r from-purple-500 to-purple-700 rounded-full"></div>
+            <span class="font-medium text-gray-700">Partenaires</span>
+            <span class="text-gray-600">20%</span>
+            <span class="text-gray-500">25K</span>
+          </div>
+          
+          <div class="flex items-center space-x-2 p-2 bg-orange-50 rounded border border-orange-200">
+            <div class="w-3 h-3 bg-gradient-to-r from-orange-500 to-orange-700 rounded-full"></div>
+            <span class="font-medium text-gray-700">Autres</span>
+            <span class="text-gray-600">10%</span>
+            <span class="text-gray-500">12.5K</span>
+          </div>
+        </div>
+              </div>
+            </div>
+        </div>
+
+  <!-- Activités récentes -->
+  <div class="bg-background rounded-xl shadow-lg">
+    <div class="px-8 py-6">
+      <h2 class="text-2xl font-bold text-foreground font-poppins">Activités récentes</h2>
+      <p class="text-base text-muted mt-2">Dernières activités sur la plateforme Brio</p>
+      </div>
+
+    <div class="p-8">
+      @if (isLoading()) {
+        <div class="flex items-center justify-center py-12">
+          <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+          <span class="ml-4 text-lg text-muted">Chargement des activités...</span>
+        </div>
+      } @else {
+        <div class="space-y-6">
+          @for (activity of recentActivities(); track activity.id) {
+            <div class="flex items-center p-6 rounded-xl hover:bg-secondary transition-all duration-200">
+              <div class="flex-shrink-0">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center" [class]="getActivityColor(activity.status)">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="getActivityIcon(activity.type)"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="ml-6 flex-1">
+                <p class="text-base font-medium text-foreground">{{ activity.description }}</p>
+                <p class="text-sm text-muted mt-1">{{ formatDate(activity.timestamp) }}</p>
+              </div>
+              <div class="flex-shrink-0">
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium" [class]="getActivityColor(activity.status)">
+                  {{ activity.status === 'success' ? 'Succès' : activity.status === 'warning' ? 'Attention' : 'Erreur' }}
+                </span>
+                </div>
+            </div>
+        }
+        </div>
+      }
+      </div>
+    </div>
+
+    <!-- Actions rapides -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <a routerLink="/users" class="bg-primary text-primary-foreground p-8 rounded-xl shadow-lg hover:shadow-xl text-center transition-all duration-300 hover:scale-105">
+      <svg class="w-10 h-10 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+              </svg>
+      <h3 class="text-lg font-bold mb-2">Gérer les utilisateurs</h3>
+      <p class="text-sm opacity-90">Ajouter, modifier, supprimer</p>
+    </a>
+
+    <a routerLink="/transactions" class="bg-primary text-primary-foreground p-8 rounded-xl shadow-lg hover:shadow-xl text-center transition-all duration-300 hover:scale-105">
+      <svg class="w-10 h-10 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+              </svg>
+      <h3 class="text-lg font-bold mb-2">Voir les transactions</h3>
+      <p class="text-sm opacity-90">Suivi des paiements</p>
+    </a>
+
+    <a routerLink="/partners" class="bg-primary text-primary-foreground p-8 rounded-xl shadow-lg hover:shadow-xl text-center transition-all duration-300 hover:scale-105">
+      <svg class="w-10 h-10 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+      </svg>
+      <h3 class="text-lg font-bold mb-2">Gérer les partenaires</h3>
+      <p class="text-sm opacity-90">Ajouter des partenaires</p>
+    </a>
+
+    <a routerLink="/rewards" class="bg-primary text-primary-foreground p-8 rounded-xl shadow-lg hover:shadow-xl text-center transition-all duration-300 hover:scale-105">
+      <svg class="w-10 h-10 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+              </svg>
+      <h3 class="text-lg font-bold mb-2">Système de récompenses</h3>
+      <p class="text-sm opacity-90">Gérer les points</p>
+    </a>
+    </div>
+</div>

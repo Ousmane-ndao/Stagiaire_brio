@@ -1,0 +1,395 @@
+<style>
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 2px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #d1d5db;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:active {
+    background: #9ca3af;
+  }
+</style>
+
+<div class="flex h-screen bg-gray-50 font-sans overflow-hidden">
+  <!-- Mobile overlay -->
+  @if (isSidebarOpen() && isMobile()) {
+    <div 
+      class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
+      (click)="toggleSidebar()"
+    ></div>
+  }
+
+  <!-- Sidebar -->
+  <aside 
+    class="fixed left-0 top-0 h-screen z-50 shadow-2xl flex flex-col bg-gradient-to-br from-slate-50 via-gray-100 to-gray-200 text-gray-700 transition-all duration-500 ease-in-out lg:relative lg:translate-x-0 backdrop-blur-sm border-r border-gray-300/50"
+    [class.w-72]="isSidebarOpen()"
+    [class.w-24]="!isSidebarOpen()"
+    [class.translate-x-0]="isSidebarOpen()"
+    [class.-translate-x-full]="!isSidebarOpen()"
+    aria-label="Barre latérale de navigation admin"
+  >
+    <!-- Sidebar Header -->
+    <div class="border-b border-gray-200/60 flex items-center bg-gradient-to-r from-white via-gray-50/30 to-gray-100/50 backdrop-blur-sm"
+         [class.p-4]="isSidebarOpen()"
+         [class.p-2]="!isSidebarOpen()"
+         [class.justify-between]="isSidebarOpen()"
+         [class.justify-center]="!isSidebarOpen()">
+      <div class="flex items-center"
+           [class.gap-4]="isSidebarOpen()"
+           [class.justify-center]="!isSidebarOpen()">
+        <div class="logo-container relative">
+          <div class="absolute inset-0 bg-gradient-to-br from-gray-500/20 to-gray-600/20 rounded-xl blur-sm"></div>
+          <img 
+            [src]="isSidebarOpen() ? 'assets/logo.jpg' : 'assets/icone.jpg'" 
+            alt="Brio Logo" 
+            [class.h-8]="isSidebarOpen()"
+            [class.h-6]="!isSidebarOpen()"
+            [class.w-auto]="isSidebarOpen()"
+            [class.w-auto]="!isSidebarOpen()"
+            class="relative rounded-xl object-cover shadow-lg transition-all duration-300 hover:scale-105 hover:rotate-1 border-2 border-white/50"
+          />
+        </div>
+        @if (isSidebarOpen()) {
+          <div class="space-y-1">
+            <span class="text-2xl font-bold bg-gradient-to-r from-gray-600 to-gray-700 bg-clip-text text-transparent drop-shadow-sm">Brio</span>
+            <span class="block text-sm text-gray-500 font-medium">Administration</span>
+          </div>
+        }
+      </div>
+       <div class="flex items-center space-x-2">
+         @if (isSidebarOpen()) {
+          <button 
+            (click)="toggleSidebar()"
+            class="text-gray-500 hover:text-gray-700 hover:bg-gray-100 w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-105 hover:shadow-md"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+        } @else {
+          <button 
+            (click)="toggleSidebar()"
+            class="text-gray-500 hover:text-gray-700 hover:bg-gray-100 w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-105 hover:shadow-md"
+            title="Ouvrir la sidebar"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        }
+      </div>
+    </div>
+
+
+    <!-- Navigation -->
+    <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-3 text-sm scrollbar-thin bg-gradient-to-b from-transparent to-gray-50/20">
+      <!-- Section principale -->
+      <div class="space-y-2">
+        @for (item of mainNavigation(); track item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            class="flex items-center rounded-2xl relative transition-all duration-300 ease-in-out group hover:shadow-md"
+            [class.gap-3]="isSidebarOpen()"
+            [class.px-4]="isSidebarOpen()"
+            [class.py-3]="isSidebarOpen()"
+            [class.justify-center]="!isSidebarOpen()"
+            [class.px-2]="!isSidebarOpen()"
+            [class.py-3]="!isSidebarOpen()"
+            [class.bg-gradient-to-r]="isActiveRoute(item.route)"
+            [class.from-gray-600]="isActiveRoute(item.route)"
+            [class.to-gray-700]="isActiveRoute(item.route)"
+            [class.text-white]="isActiveRoute(item.route)"
+            [class.shadow-xl]="isActiveRoute(item.route)"
+            [class.text-gray-600]="!isActiveRoute(item.route)"
+            [class.bg-transparent]="!isActiveRoute(item.route)"
+            [class.hover:bg-gray-100]="!isActiveRoute(item.route)"
+            [class.hover:text-gray-700]="!isActiveRoute(item.route)"
+            [class.border]="!isActiveRoute(item.route)"
+            [class.border-gray-200/50]="!isActiveRoute(item.route)"
+            [title]="!isSidebarOpen() ? item.label : undefined"
+          >
+            <svg 
+              class="w-6 h-6 flex-shrink-0 transition-transform duration-200" 
+              [class.group-hover:scale-110]="!isActiveRoute(item.route)"
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="item.icon"></path>
+            </svg>
+            @if (isSidebarOpen()) {
+              <span class="font-semibold text-base">{{ item.label }}</span>
+            }
+          </a>
+        }
+      </div>
+
+      <!-- Section Gestion -->
+      <div class="space-y-2">
+        <div class="border-t border-gray-300/50" [class.mx-3]="isSidebarOpen()" [class.mx-1]="!isSidebarOpen()"></div>
+        
+        @if (isSidebarOpen()) {
+          <div class="px-3 py-2">
+            <span class="text-xs font-bold text-gray-500 uppercase tracking-widest bg-gradient-to-r from-gray-100 to-gray-200 px-3 py-1 rounded-full">Gestion</span>
+          </div>
+        }
+        
+        @for (item of managementNavigation(); track item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            class="flex items-center rounded-2xl relative transition-all duration-300 ease-in-out group hover:shadow-md"
+            [class.gap-3]="isSidebarOpen()"
+            [class.px-4]="isSidebarOpen()"
+            [class.py-3]="isSidebarOpen()"
+            [class.justify-center]="!isSidebarOpen()"
+            [class.px-2]="!isSidebarOpen()"
+            [class.py-3]="!isSidebarOpen()"
+            [class.bg-gradient-to-r]="isActiveRoute(item.route)"
+            [class.from-gray-600]="isActiveRoute(item.route)"
+            [class.to-gray-700]="isActiveRoute(item.route)"
+            [class.text-white]="isActiveRoute(item.route)"
+            [class.shadow-xl]="isActiveRoute(item.route)"
+            [class.text-gray-600]="!isActiveRoute(item.route)"
+            [class.bg-transparent]="!isActiveRoute(item.route)"
+            [class.hover:bg-gray-100]="!isActiveRoute(item.route)"
+            [class.hover:text-gray-700]="!isActiveRoute(item.route)"
+            [class.border]="!isActiveRoute(item.route)"
+            [class.border-gray-200/50]="!isActiveRoute(item.route)"
+            [title]="!isSidebarOpen() ? item.label : undefined"
+          >
+            <svg 
+              class="w-6 h-6 flex-shrink-0 transition-transform duration-200" 
+              [class.group-hover:scale-110]="!isActiveRoute(item.route)"
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="item.icon"></path>
+            </svg>
+            @if (isSidebarOpen()) {
+              <span class="font-semibold text-base">{{ item.label }}</span>
+            }
+          </a>
+        }
+      </div>
+
+      <!-- Section Rapports -->
+      <div class="space-y-2">
+        <div class="border-t border-gray-300/50" [class.mx-3]="isSidebarOpen()" [class.mx-1]="!isSidebarOpen()"></div>
+        
+        @if (isSidebarOpen()) {
+          <div class="px-3 py-2">
+            <span class="text-xs font-bold text-gray-500 uppercase tracking-widest bg-gradient-to-r from-gray-200 to-gray-300 px-3 py-1 rounded-full">Rapports</span>
+          </div>
+        }
+        
+        @for (item of reportsNavigation(); track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          class="flex items-center rounded-2xl relative transition-all duration-300 ease-in-out group hover:shadow-md"
+          [class.gap-3]="isSidebarOpen()"
+          [class.px-4]="isSidebarOpen()"
+          [class.py-3]="isSidebarOpen()"
+          [class.justify-center]="!isSidebarOpen()"
+          [class.px-2]="!isSidebarOpen()"
+          [class.py-3]="!isSidebarOpen()"
+          [class.bg-gradient-to-r]="isActiveRoute(item.route)"
+          [class.from-gray-600]="isActiveRoute(item.route)"
+          [class.to-gray-700]="isActiveRoute(item.route)"
+          [class.text-white]="isActiveRoute(item.route)"
+          [class.shadow-xl]="isActiveRoute(item.route)"
+          [class.text-gray-600]="!isActiveRoute(item.route)"
+          [class.bg-transparent]="!isActiveRoute(item.route)"
+            [class.hover:bg-gray-100]="!isActiveRoute(item.route)"
+            [class.hover:text-gray-700]="!isActiveRoute(item.route)"
+          [class.border]="!isActiveRoute(item.route)"
+          [class.border-gray-200/50]="!isActiveRoute(item.route)"
+          [title]="!isSidebarOpen() ? item.label : undefined"
+        >
+          <svg 
+              class="w-6 h-6 flex-shrink-0 transition-transform duration-200" 
+              [class.group-hover:scale-110]="!isActiveRoute(item.route)"
+            fill="none" 
+            stroke="currentColor" 
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="item.icon"></path>
+          </svg>
+          @if (isSidebarOpen()) {
+              <span class="font-semibold text-base">{{ item.label }}</span>
+          }
+        </a>
+      }
+      </div>
+
+      <!-- Section Système (Admin uniquement) -->
+      @if (authService.user()?.role === 'admin') {
+        <div class="space-y-2">
+        <div class="border-t border-gray-300/50" [class.mx-3]="isSidebarOpen()" [class.mx-1]="!isSidebarOpen()"></div>
+        
+        @if (isSidebarOpen()) {
+          <div class="px-3 py-2">
+            <span class="text-xs font-bold text-gray-500 uppercase tracking-widest bg-gradient-to-r from-gray-100 to-slate-100 px-3 py-1 rounded-full">Système</span>
+          </div>
+        }
+          
+          @for (item of systemNavigation(); track item.route) {
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="active"
+              class="flex items-center rounded-2xl relative transition-all duration-300 ease-in-out group hover:shadow-md"
+              [class.gap-3]="isSidebarOpen()"
+              [class.px-4]="isSidebarOpen()"
+              [class.py-3]="isSidebarOpen()"
+              [class.justify-center]="!isSidebarOpen()"
+              [class.px-2]="!isSidebarOpen()"
+              [class.py-3]="!isSidebarOpen()"
+              [class.bg-gradient-to-r]="isActiveRoute(item.route)"
+              [class.from-gray-600]="isActiveRoute(item.route)"
+              [class.to-gray-700]="isActiveRoute(item.route)"
+              [class.text-white]="isActiveRoute(item.route)"
+              [class.shadow-xl]="isActiveRoute(item.route)"
+              [class.text-gray-600]="!isActiveRoute(item.route)"
+              [class.bg-transparent]="!isActiveRoute(item.route)"
+            [class.hover:bg-gray-100]="!isActiveRoute(item.route)"
+            [class.hover:text-gray-700]="!isActiveRoute(item.route)"
+              [class.border]="!isActiveRoute(item.route)"
+              [class.border-gray-200/50]="!isActiveRoute(item.route)"
+              [title]="!isSidebarOpen() ? item.label : undefined"
+            >
+              <svg 
+                class="w-6 h-6 flex-shrink-0 transition-transform duration-200" 
+                [class.group-hover:scale-110]="!isActiveRoute(item.route)"
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="item.icon"></path>
+              </svg>
+              @if (isSidebarOpen()) {
+                <span class="font-semibold text-sm">{{ item.label }}</span>
+              }
+            </a>
+          }
+        </div>
+      }
+
+      <!-- Section Profil (en bas) -->
+      <div class="space-y-2">
+        <div class="border-t border-gray-300/50" [class.mx-3]="isSidebarOpen()" [class.mx-1]="!isSidebarOpen()"></div>
+        
+        @if (isSidebarOpen()) {
+          <div class="px-3 py-2">
+            <span class="text-xs font-bold text-gray-500 uppercase tracking-widest bg-gradient-to-r from-gray-300 to-gray-400 px-3 py-1 rounded-full">Compte</span>
+          </div>
+        }
+        
+        @for (item of profileNavigation(); track item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            class="flex items-center rounded-2xl relative transition-all duration-300 ease-in-out group hover:shadow-md"
+            [class.gap-3]="isSidebarOpen()"
+            [class.px-4]="isSidebarOpen()"
+            [class.py-3]="isSidebarOpen()"
+            [class.justify-center]="!isSidebarOpen()"
+            [class.px-2]="!isSidebarOpen()"
+            [class.py-3]="!isSidebarOpen()"
+            [class.bg-gradient-to-r]="isActiveRoute(item.route)"
+            [class.from-gray-600]="isActiveRoute(item.route)"
+            [class.to-gray-700]="isActiveRoute(item.route)"
+            [class.text-white]="isActiveRoute(item.route)"
+            [class.shadow-xl]="isActiveRoute(item.route)"
+            [class.text-gray-600]="!isActiveRoute(item.route)"
+            [class.bg-transparent]="!isActiveRoute(item.route)"
+            [class.hover:bg-gray-100]="!isActiveRoute(item.route)"
+            [class.hover:text-gray-700]="!isActiveRoute(item.route)"
+            [class.border]="!isActiveRoute(item.route)"
+            [class.border-gray-200/50]="!isActiveRoute(item.route)"
+            [title]="!isSidebarOpen() ? item.label : undefined"
+          >
+            <svg 
+              class="w-6 h-6 flex-shrink-0 transition-transform duration-200" 
+              [class.group-hover:scale-110]="!isActiveRoute(item.route)"
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="item.icon"></path>
+            </svg>
+            @if (isSidebarOpen()) {
+              <span class="font-semibold text-base">{{ item.label }}</span>
+            }
+          </a>
+        }
+      </div>
+    </nav>
+      
+    <!-- Sidebar Footer -->
+    <div class="border-t border-gray-200/60 bg-gradient-to-r from-gray-50/80 to-gray-100/30 backdrop-blur-sm"
+         [class.p-6]="isSidebarOpen()"
+         [class.p-4]="!isSidebarOpen()">
+      <button 
+        (click)="openLogoutModal()"
+        class="flex items-center text-red-600 bg-red-50/80 hover:bg-red-100/80 hover:text-red-700 rounded-2xl w-full text-left transition-all duration-200 group hover:shadow-md border border-red-200/50"
+        [class.gap-3]="isSidebarOpen()"
+        [class.px-4]="isSidebarOpen()"
+        [class.py-3]="isSidebarOpen()"
+        [class.justify-center]="!isSidebarOpen()"
+        [class.px-2]="!isSidebarOpen()"
+        [class.py-3]="!isSidebarOpen()"
+        [title]="!isSidebarOpen() ? 'Déconnexion' : undefined"
+      >
+        <svg class="w-6 h-6 transition-transform duration-200 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+        </svg>
+        @if (isSidebarOpen()) {
+          <span class="font-semibold text-base">Déconnexion</span>
+        }
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 overflow-auto bg-gray-50 transition-all duration-500 ease-in-out">
+    <!-- Mobile header -->
+    <div class="lg:hidden bg-background shadow-sm border-b border-border px-6 py-4 flex items-center justify-between">
+      <button
+        (click)="toggleSidebar()"
+        class="text-gray-500 hover:text-gray-700 hover:bg-gray-100 p-2 rounded-lg transition-colors duration-200"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      <h1 class="text-2xl font-bold text-foreground">Brio Admin</h1>
+      <div class="w-10"></div>
+    </div>
+
+
+    <div class="p-8">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <!-- Logout Modal -->
+  @if (modalOpen()) {
+    <app-logout-modal 
+      (cancel)="closeLogoutModal()" 
+      (confirm)="confirmLogout()">
+    </app-logout-modal>
+  }
+</div>

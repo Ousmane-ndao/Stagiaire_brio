@@ -1,0 +1,751 @@
+<div class="space-y-6">
+  <!-- En-tête -->
+  <div class="bg-gradient-to-r from-background to-secondary rounded-2xl p-6 shadow-lg border border-border">
+    <div class="flex items-center justify-between">
+      <!-- Côté gauche - Titre et description -->
+      <div class="flex items-center space-x-4">
+        <div class="p-3 bg-primary rounded-xl">
+          <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-foreground font-poppins tracking-tight">Gestion des Transactions</h1>
+          <p class="text-lg text-muted font-inter">Suivez et gérez toutes les transactions</p>
+        </div>
+      </div>
+
+      <!-- Côté droit - Actions -->
+      <div class="flex items-center space-x-4">
+        <!-- Barre de recherche -->
+        <div class="relative">
+          <input type="text" placeholder="Rechercher une transaction..." 
+                 class="pl-10 pr-4 py-3 w-80 border border-border rounded-xl text-foreground placeholder-muted focus:ring-2 focus:ring-primary focus:border-transparent">
+          <svg class="w-5 h-5 text-muted absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+        
+        <!-- Boutons d'action -->
+        <div class="flex items-center gap-3">
+          <!-- Bouton Exporter -->
+          <button 
+            (click)="exportData()" 
+            class="px-4 py-3 bg-secondary text-foreground rounded-xl font-semibold flex items-center shadow-md hover:shadow-lg transition-shadow"
+          >
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            Exporter
+          </button>
+          
+          <!-- Bouton Nouvelle Transaction -->
+          <button (click)="openCreateModal()" class="px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold text-lg flex items-center shadow-md hover:bg-primary/90 transition-colors">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            </svg>
+            Nouvelle Transaction
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistiques rapides -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">Montant total</p>
+          <p class="text-2xl font-bold text-foreground font-poppins">{{ formatCurrency(getTotalAmount()) }}</p>
+        </div>
+        <div class="p-3 bg-green-500 rounded-xl">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+18.5%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">Transactions approuvées</p>
+          <p class="text-2xl font-bold text-foreground font-poppins">{{ getApprovedTransactionsCount() }}</p>
+        </div>
+        <div class="p-3 bg-blue-500 rounded-xl">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+12.3%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">En attente</p>
+          <p class="text-2xl font-bold text-foreground font-poppins">{{ getPendingTransactionsCount() }}</p>
+        </div>
+        <div class="p-3 bg-yellow-500 rounded-xl">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-destructive font-semibold">-5.2%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">Commissions</p>
+          <p class="text-xl font-bold text-foreground font-poppins">{{ formatCurrency(getTotalCommission()) }}</p>
+        </div>
+        <div class="p-2 bg-purple-500 rounded-xl">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+8.7%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre de recherche et filtres -->
+  <div class="bg-background rounded-xl p-6 shadow-lg border border-border">
+    <div class="flex flex-col sm:flex-row gap-4">
+      <div class="flex-1">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input
+            type="text"
+            [(ngModel)]="searchTerm"
+            placeholder="Rechercher par utilisateur, partenaire ou référence..."
+            class="w-full pl-10 pr-4 py-2 border border-border rounded-lg text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+          />
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <select [(ngModel)]="selectedType" class="px-4 py-2 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary">
+          <option value="all">Tous les types</option>
+          <option value="paiement">Paiement</option>
+          <option value="retrait">Retrait</option>
+          <option value="transfert">Transfert</option>
+          <option value="recompense">Récompense</option>
+        </select>
+        <select [(ngModel)]="selectedStatus" class="px-4 py-2 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary">
+          <option value="all">Tous les statuts</option>
+          <option value="en_attente">En attente</option>
+          <option value="approuve">Approuvé</option>
+          <option value="rejete">Rejeté</option>
+          <option value="annule">Annulé</option>
+        </select>
+        <select [(ngModel)]="selectedMethod" class="px-4 py-2 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary">
+          <option value="all">Toutes les méthodes</option>
+          <option value="mobile_money">Mobile Money</option>
+          <option value="carte_bancaire">Carte bancaire</option>
+          <option value="virement">Virement</option>
+          <option value="especes">Espèces</option>
+        </select>
+        <button class="px-4 py-2 bg-secondary text-muted rounded-lg hover:bg-accent transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tableau des transactions -->
+  <div class="bg-background rounded-xl shadow-lg border border-border overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-secondary">
+          <tr>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">
+              <input type="checkbox" class="rounded border-border text-primary focus:ring-primary">
+            </th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Référence</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Utilisateur</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Partenaire</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Montant</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Type</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Statut</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Méthode</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Date</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="bg-background divide-y divide-border">
+          @for (transaction of filteredTransactions(); track transaction.id) {
+            <tr class="hover:bg-secondary transition-colors duration-200">
+              <td class="px-6 py-4 whitespace-nowrap">
+                <input type="checkbox" class="rounded border-border text-primary focus:ring-primary">
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm font-medium text-foreground">{{ transaction.reference }}</div>
+                <div class="text-sm text-muted">{{ transaction.description }}</div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex items-center">
+                  <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                    <span class="text-primary-foreground font-semibold text-sm">
+                      {{ transaction.userName.charAt(0) }}
+                    </span>
+                  </div>
+                  <div class="text-sm font-medium text-foreground">{{ transaction.userName }}</div>
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-foreground">{{ transaction.partnerName || '-' }}</div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm font-medium text-foreground">{{ formatCurrency(transaction.amount) }}</div>
+                @if (transaction.commission) {
+                  <div class="text-xs text-muted">Commission: {{ formatCurrency(transaction.commission) }}</div>
+                }
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium" [class]="getTypeColor(transaction.type)">
+                  {{ transaction.type }}
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium" [class]="getStatusColor(transaction.status)">
+                  <div class="w-1.5 h-1.5 rounded-full mr-1.5"
+                       [class.bg-yellow-400]="transaction.status === 'en_attente'"
+                       [class.bg-green-400]="transaction.status === 'approuve'"
+                       [class.bg-red-400]="transaction.status === 'rejete'"
+                       [class.bg-gray-400]="transaction.status === 'annule'"></div>
+                  {{ transaction.status }}
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium" [class]="getMethodColor(transaction.method)">
+                  {{ transaction.method }}
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-muted">
+                {{ formatDate(transaction.date) }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                <div class="flex items-center space-x-2">
+                  @if (transaction.status === 'en_attente') {
+                    <button (click)="approveTransaction(transaction)" class="text-primary hover:text-primary/80 transition-colors" title="Approuver">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                      </svg>
+                    </button>
+                    <button (click)="rejectTransaction(transaction)" class="text-destructive hover:text-destructive/80 transition-colors" title="Rejeter">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                      </svg>
+                    </button>
+                  }
+                  <button (click)="viewTransaction(transaction)" class="text-primary hover:text-primary/80 transition-colors" title="Voir détails">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                  </button>
+                  <button (click)="openEditModal(transaction)" class="text-blue-600 hover:text-blue-800 transition-colors" title="Modifier">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                  </button>
+                  <button (click)="openDeleteModal(transaction)" class="text-red-600 hover:text-red-800 transition-colors" title="Supprimer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="bg-secondary px-6 py-4 flex items-center justify-between border-t border-border">
+      <div class="flex items-center">
+        <p class="text-sm text-muted">
+          Affichage de <span class="font-medium text-foreground">{{ (currentPage() - 1) * pageSize() + 1 }}</span> à 
+          <span class="font-medium text-foreground">{{ Math.min(currentPage() * pageSize(), filteredTransactions().length) }}</span> sur 
+          <span class="font-medium text-foreground">{{ filteredTransactions().length }}</span> résultats
+        </p>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button 
+          (click)="previousPage()" 
+          [disabled]="currentPage() === 1"
+          class="px-3 py-2 text-sm font-medium text-muted bg-background border border-border rounded-lg hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Précédent
+        </button>
+        
+        @for (page of getPageNumbers(); track page) {
+          <button 
+            (click)="goToPage(page)"
+            [class]="'px-3 py-2 text-sm font-medium rounded-lg'"
+            [class.bg-primary]="page === currentPage()"
+            [class.text-primary-foreground]="page === currentPage()"
+            [class.bg-background]="page !== currentPage()"
+            [class.text-foreground]="page !== currentPage()"
+            [class.border]="page !== currentPage()"
+            [class.border-border]="page !== currentPage()"
+            [class.hover:bg-secondary]="page !== currentPage()"
+          >
+            {{ page }}
+          </button>
+        }
+        
+        <button 
+          (click)="nextPage()" 
+          [disabled]="currentPage() === totalPages()"
+          class="px-3 py-2 text-sm font-medium text-muted bg-background border border-border rounded-lg hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Suivant
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modales CRUD -->
+  
+  <!-- Modale de création de transaction -->
+  @if (showCreateModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        
+        <div class="inline-block w-full max-w-lg p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Nouvelle transaction</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          
+          <form [formGroup]="transactionForm" (ngSubmit)="createTransaction()" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">ID Utilisateur</label>
+              <input formControlName="userId" type="number" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('userId')">
+              @if (isFieldInvalid('userId')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('userId') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nom Utilisateur</label>
+              <input formControlName="userName" type="text" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('userName')">
+              @if (isFieldInvalid('userName')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('userName') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">ID Partenaire</label>
+              <input formControlName="partnerId" type="number" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nom Partenaire</label>
+              <input formControlName="partnerName" type="text" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Montant</label>
+              <input formControlName="amount" type="number" step="0.01" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('amount')">
+              @if (isFieldInvalid('amount')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('amount') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Type</label>
+              <select formControlName="type" 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="paiement">Paiement</option>
+                <option value="retrait">Retrait</option>
+                <option value="transfert">Transfert</option>
+                <option value="recompense">Récompense</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Statut</label>
+              <select formControlName="status" 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="en_attente">En attente</option>
+                <option value="approuve">Approuvé</option>
+                <option value="rejete">Rejeté</option>
+                <option value="annule">Annulé</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Méthode</label>
+              <select formControlName="method" 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="mobile_money">Mobile Money</option>
+                <option value="carte_bancaire">Carte Bancaire</option>
+                <option value="virement">Virement</option>
+                <option value="especes">Espèces</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Commission</label>
+              <input formControlName="commission" type="number" step="0.01" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+              <textarea formControlName="description" rows="3"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Référence</label>
+              <input formControlName="reference" type="text" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('reference')">
+              @if (isFieldInvalid('reference')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('reference') }}</p>
+              }
+            </div>
+            
+            <div class="flex justify-end space-x-3 pt-4">
+              <button type="button" (click)="closeModals()" 
+                      class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg">
+                Annuler
+              </button>
+              <button type="submit" 
+                      class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg">
+                Créer
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Modale de modification de transaction -->
+  @if (showEditModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        
+        <div class="inline-block w-full max-w-lg p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Modifier la transaction</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          
+          <form [formGroup]="transactionForm" (ngSubmit)="updateTransaction()" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">ID Utilisateur</label>
+              <input formControlName="userId" type="number" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('userId')">
+              @if (isFieldInvalid('userId')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('userId') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nom Utilisateur</label>
+              <input formControlName="userName" type="text" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('userName')">
+              @if (isFieldInvalid('userName')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('userName') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">ID Partenaire</label>
+              <input formControlName="partnerId" type="number" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nom Partenaire</label>
+              <input formControlName="partnerName" type="text" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Montant</label>
+              <input formControlName="amount" type="number" step="0.01" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('amount')">
+              @if (isFieldInvalid('amount')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('amount') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Type</label>
+              <select formControlName="type" 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="paiement">Paiement</option>
+                <option value="retrait">Retrait</option>
+                <option value="transfert">Transfert</option>
+                <option value="recompense">Récompense</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Statut</label>
+              <select formControlName="status" 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="en_attente">En attente</option>
+                <option value="approuve">Approuvé</option>
+                <option value="rejete">Rejeté</option>
+                <option value="annule">Annulé</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Méthode</label>
+              <select formControlName="method" 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="mobile_money">Mobile Money</option>
+                <option value="carte_bancaire">Carte Bancaire</option>
+                <option value="virement">Virement</option>
+                <option value="especes">Espèces</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Commission</label>
+              <input formControlName="commission" type="number" step="0.01" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+              <textarea formControlName="description" rows="3"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Référence</label>
+              <input formControlName="reference" type="text" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('reference')">
+              @if (isFieldInvalid('reference')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('reference') }}</p>
+              }
+            </div>
+            
+            <div class="flex justify-end space-x-3 pt-4">
+              <button type="button" (click)="closeModals()" 
+                      class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg">
+                Annuler
+              </button>
+              <button type="submit" 
+                      class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg">
+                Modifier
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Modale de suppression de transaction -->
+  @if (showDeleteModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        
+        <div class="inline-block w-full max-w-md p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Supprimer la transaction</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="mb-6">
+            <div class="flex items-center space-x-4 mb-4">
+              <div class="p-3 bg-red-100 rounded-full">
+                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-gray-900">Confirmer la suppression</h4>
+                <p class="text-gray-600">Cette action est irréversible</p>
+              </div>
+            </div>
+            
+            @if (selectedTransaction()) {
+              <div class="bg-gray-50 rounded-lg p-4">
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span class="text-gray-500">Référence:</span>
+                    <span class="font-medium text-gray-900">{{ selectedTransaction()!.reference }}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-500">Utilisateur:</span>
+                    <span class="font-medium text-gray-900">{{ selectedTransaction()!.userName }}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-500">Montant:</span>
+                    <span class="font-medium text-gray-900">{{ formatCurrency(selectedTransaction()!.amount) }}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-500">Type:</span>
+                    <span class="font-medium text-gray-900">{{ selectedTransaction()!.type }}</span>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+          
+          <div class="flex justify-end space-x-3">
+            <button (click)="closeModals()" 
+                    class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg">
+              Annuler
+            </button>
+            <button (click)="deleteTransactionFromModal()" 
+                    class="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg">
+              Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Modale de visualisation de transaction -->
+  @if (showViewModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        
+        <div class="inline-block w-full max-w-lg p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Détails de la transaction</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          
+          @if (selectedTransaction()) {
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Référence</label>
+                  <p class="text-lg font-semibold text-gray-900">{{ selectedTransaction()!.reference }}</p>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Utilisateur</label>
+                  <p class="text-lg font-semibold text-gray-900">{{ selectedTransaction()!.userName }}</p>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Partenaire</label>
+                  <p class="text-lg font-semibold text-gray-900">{{ selectedTransaction()!.partnerName || 'N/A' }}</p>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Montant</label>
+                  <p class="text-lg font-semibold text-gray-900">{{ formatCurrency(selectedTransaction()!.amount) }}</p>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Type</label>
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium" [class]="getTypeColor(selectedTransaction()!.type)">
+                    {{ selectedTransaction()!.type }}
+                  </span>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Statut</label>
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium" [class]="getStatusColor(selectedTransaction()!.status)">
+                    {{ selectedTransaction()!.status }}
+                  </span>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Méthode</label>
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium" [class]="getMethodColor(selectedTransaction()!.method)">
+                    {{ selectedTransaction()!.method }}
+                  </span>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Commission</label>
+                  <p class="text-lg font-semibold text-gray-900">{{ selectedTransaction()!.commission ? formatCurrency(selectedTransaction()!.commission!) : 'N/A' }}</p>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                  <p class="text-lg font-semibold text-gray-900">{{ formatDate(selectedTransaction()!.date) }}</p>
+                </div>
+              </div>
+              
+              @if (selectedTransaction()!.description) {
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                  <p class="text-gray-900 bg-gray-50 rounded-lg p-4">{{ selectedTransaction()!.description }}</p>
+                </div>
+              }
+              
+              <div class="flex justify-end pt-4 border-t border-gray-200">
+                <button (click)="closeModals()" 
+                        class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg">
+                  Fermer
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

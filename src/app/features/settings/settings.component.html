@@ -1,0 +1,140 @@
+<div class="space-y-6">
+  <!-- En-tête -->
+  <div class="bg-gradient-to-r from-background to-secondary rounded-2xl p-6 shadow-lg border border-border">
+    <div class="flex items-center justify-between">
+      <!-- Côté gauche - Titre et description -->
+      <div class="flex items-center space-x-4">
+        <div class="p-3 bg-primary rounded-xl">
+          <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-foreground font-poppins tracking-tight">Paramètres</h1>
+          <p class="text-lg text-muted font-inter">Configurez les paramètres de votre plateforme</p>
+        </div>
+      </div>
+
+      <!-- Côté droit - Actions -->
+      <div class="flex items-center space-x-4">
+        <!-- Bouton Sauvegarder -->
+        <button type="submit" form="settingsForm" class="px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold text-lg flex items-center shadow-md">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          Sauvegarder
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <form [formGroup]="settingsForm" (ngSubmit)="saveSettings()" class="space-y-6">
+    <!-- Informations générales -->
+    <div class="bg-white rounded-xl shadow-lg border border-gray-200 p-6">
+      <h2 class="text-xl font-semibold text-gray-900 font-poppins mb-4">Informations générales</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Nom du site</label>
+          <input formControlName="siteName" type="text" 
+                 class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Email de contact</label>
+          <input formControlName="siteEmail" type="email" 
+                 class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+          <input formControlName="sitePhone" type="tel" 
+                 class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+    </div>
+
+    <!-- Paramètres financiers -->
+    <div class="bg-white rounded-xl shadow-lg border border-gray-200 p-6">
+      <h2 class="text-xl font-semibold text-gray-900 font-poppins mb-4">Paramètres financiers</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Taux de commission (%)</label>
+          <input formControlName="commissionRate" type="number" min="0" max="100" 
+                 class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Montant minimum (FCFA)</label>
+          <input formControlName="minTransactionAmount" type="number" min="0" 
+                 class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Montant maximum (FCFA)</label>
+          <input formControlName="maxTransactionAmount" type="number" min="0" 
+                 class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+    </div>
+
+    <!-- Paramètres de notification -->
+    <div class="bg-white rounded-xl shadow-lg border border-gray-200 p-6">
+      <h2 class="text-xl font-semibold text-gray-900 font-poppins mb-4">Notifications</h2>
+      
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-medium text-gray-900">Notifications push</h3>
+            <p class="text-sm text-gray-500">Recevoir des notifications dans l'application</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input formControlName="enableNotifications" type="checkbox" class="sr-only peer">
+            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+          </label>
+        </div>
+        
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-medium text-gray-900">Alertes par email</h3>
+            <p class="text-sm text-gray-500">Recevoir des alertes importantes par email</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input formControlName="enableEmailAlerts" type="checkbox" class="sr-only peer">
+            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode maintenance -->
+    <div class="bg-white rounded-xl shadow-lg border border-gray-200 p-6">
+      <h2 class="text-xl font-semibold text-gray-900 font-poppins mb-4">Mode maintenance</h2>
+      
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-medium text-gray-900">Activer le mode maintenance</h3>
+          <p class="text-sm text-gray-500">L'application sera temporairement indisponible pour les utilisateurs</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input formControlName="maintenanceMode" type="checkbox" class="sr-only peer">
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center justify-end space-x-4">
+      <button type="button" (click)="resetSettings()" 
+              class="px-6 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+        Réinitialiser
+      </button>
+      <button type="submit" 
+              class="px-6 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors">
+        Sauvegarder
+      </button>
+    </div>
+  </form>
+</div>

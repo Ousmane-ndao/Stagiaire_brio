@@ -1,0 +1,590 @@
+<div class="space-y-6">
+  <!-- En-tête -->
+  <div class="bg-gradient-to-r from-background to-secondary rounded-2xl p-6 shadow-lg border border-border">
+    <div class="flex items-center justify-between">
+      <!-- Côté gauche - Titre et description -->
+      <div class="flex items-center space-x-4">
+        <div class="p-3 bg-primary rounded-xl">
+          <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-foreground font-poppins tracking-tight">Feedbacks Utilisateurs</h1>
+          <p class="text-lg text-muted font-inter">Consultez et gérez les retours des utilisateurs</p>
+        </div>
+      </div>
+
+      <!-- Côté droit - Actions -->
+      <div class="flex items-center space-x-4">
+        <!-- Barre de recherche -->
+        <div class="relative">
+          <input type="text" placeholder="Rechercher un feedback..." 
+                 class="pl-10 pr-4 py-3 w-80 border border-border rounded-xl text-foreground placeholder-muted focus:ring-2 focus:ring-primary focus:border-transparent">
+          <svg class="w-5 h-5 text-muted absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+        
+        <!-- Bouton Exporter -->
+        <button (click)="exportData()" class="px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold text-lg flex items-center shadow-md">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+          </svg>
+          Exporter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistiques rapides -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">Total feedbacks</p>
+          <p class="text-5xl font-bold text-foreground font-poppins">{{ feedbacks().length }}</p>
+        </div>
+        <div class="p-4 bg-blue-500 rounded-xl">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+12.5%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">Nouveaux</p>
+          <p class="text-5xl font-bold text-foreground font-poppins">{{ getNewFeedbacksCount() }}</p>
+        </div>
+        <div class="p-4 bg-yellow-500 rounded-xl">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+8.2%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">En cours</p>
+          <p class="text-5xl font-bold text-foreground font-poppins">{{ getInProgressFeedbacksCount() }}</p>
+        </div>
+        <div class="p-4 bg-purple-500 rounded-xl">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+5.3%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">Résolus</p>
+          <p class="text-5xl font-bold text-foreground font-poppins">{{ getResolvedFeedbacksCount() }}</p>
+        </div>
+        <div class="p-4 bg-green-500 rounded-xl">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+15.7%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre de recherche et filtres -->
+  <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+    <div class="flex flex-col sm:flex-row gap-4">
+      <div class="flex-1">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input
+            type="text"
+            [(ngModel)]="searchTerm"
+            placeholder="Rechercher par utilisateur, sujet ou contenu..."
+            class="w-full pl-10 pr-4 py-3 border border-border rounded-xl text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <select [(ngModel)]="selectedStatus" class="px-4 py-3 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary">
+          <option value="all">Tous les statuts</option>
+          <option value="nouveau">Nouveau</option>
+          <option value="en_cours">En cours</option>
+          <option value="resolu">Résolu</option>
+          <option value="ferme">Fermé</option>
+        </select>
+        <select [(ngModel)]="selectedPriority" class="px-4 py-3 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary">
+          <option value="all">Toutes les priorités</option>
+          <option value="faible">Faible</option>
+          <option value="moyenne">Moyenne</option>
+          <option value="haute">Haute</option>
+          <option value="critique">Critique</option>
+        </select>
+        <button class="px-6 py-3 bg-secondary text-foreground rounded-xl font-semibold text-lg flex items-center shadow-md">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z"></path>
+          </svg>
+          Filtres
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton Nouveau Feedback -->
+  <div class="flex justify-end mb-6">
+    <button (click)="openCreateModal()" class="px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold text-lg flex items-center shadow-md">
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+      </svg>
+      Nouveau Feedback
+    </button>
+  </div>
+
+  <!-- Tableau des feedbacks -->
+  <div class="bg-background rounded-xl shadow-lg border border-border overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-secondary">
+          <tr>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Utilisateur</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Sujet</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Statut</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Priorité</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Date</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="bg-background divide-y divide-border">
+          @for (feedback of filteredFeedbacks(); track feedback.id) {
+            <tr class="hover:bg-secondary transition-colors duration-200">
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex items-center">
+                  <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-4">
+                    <span class="text-primary-foreground font-semibold text-sm">
+                      {{ feedback.userName.charAt(0) }}
+                    </span>
+                  </div>
+                  <div>
+                    <div class="text-sm font-medium text-foreground">{{ feedback.userName }}</div>
+                    <div class="text-sm text-muted">{{ formatDate(feedback.date) }}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4">
+                <div class="text-sm font-medium text-foreground">{{ feedback.category }}</div>
+                <div class="text-sm text-muted max-w-xs truncate">{{ feedback.message }}</div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
+                     [class.bg-accent]="feedback.status === 'nouveau'"
+                     [class.text-primary-foreground]="feedback.status === 'nouveau'"
+                     [class.bg-primary-glow]="feedback.status === 'en_cours'"
+                     [class.text-primary-foreground]="feedback.status === 'en_cours'"
+                     [class.bg-primary]="feedback.status === 'resolu'"
+                     [class.text-primary-foreground]="feedback.status === 'resolu'">
+                 {{ feedback.status }}
+               </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex">
+                  @for (star of getStars(feedback.rating); track $index) {
+                    <span class="text-yellow-400">{{ star }}</span>
+                  }
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-muted">{{ formatDate(feedback.date) }}</div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                <div class="flex items-center space-x-2">
+                  <button (click)="viewFeedback(feedback)" class="text-primary hover:text-primary-glow" title="Voir détails">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                  </button>
+                  <button (click)="openEditModal(feedback)" class="text-primary hover:text-primary-glow" title="Modifier">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                  </button>
+                  <button (click)="openDeleteModal(feedback)" class="text-destructive hover:text-red-700" title="Supprimer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="bg-secondary px-6 py-4 flex items-center justify-between border-t border-border">
+    <div class="flex-1 flex justify-between sm:hidden">
+      <button class="relative inline-flex items-center px-4 py-2 border border-border text-sm font-medium rounded-md text-muted bg-background">
+        Précédent
+      </button>
+      <button class="ml-3 relative inline-flex items-center px-4 py-2 border border-border text-sm font-medium rounded-md text-muted bg-background">
+        Suivant
+      </button>
+    </div>
+    <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+      <div>
+        <p class="text-sm text-muted">
+          Affichage de
+          <span class="font-medium text-foreground">1</span>
+          à
+          <span class="font-medium text-foreground">{{ filteredFeedbacks().length }}</span>
+          sur
+          <span class="font-medium text-foreground">{{ filteredFeedbacks().length }}</span>
+          résultats
+        </p>
+      </div>
+      <div>
+        <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+          <button class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-border bg-background text-sm font-medium text-muted">
+            <span class="sr-only">Précédent</span>
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+          </button>
+          <button class="relative inline-flex items-center px-4 py-2 border border-border bg-primary text-primary-foreground text-sm font-medium">
+            1
+          </button>
+          <button class="relative inline-flex items-center px-4 py-2 border border-border bg-background text-sm font-medium text-muted">
+            2
+          </button>
+          <button class="relative inline-flex items-center px-4 py-2 border border-border bg-background text-sm font-medium text-muted">
+            3
+          </button>
+          <button class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-border bg-background text-sm font-medium text-muted">
+            <span class="sr-only">Suivant</span>
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale de création de feedback -->
+  @if (showCreateModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        <div class="inline-block w-full max-w-md p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Nouveau feedback</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <form [formGroup]="feedbackForm" (ngSubmit)="createFeedback()" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nom d'utilisateur</label>
+              <input formControlName="userName" type="text"
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('userName')">
+              @if (isFieldInvalid('userName')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('userName') }}</p>
+              }
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+              <textarea formControlName="message" rows="4"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        [class.border-red-500]="isFieldInvalid('message')"></textarea>
+              @if (isFieldInvalid('message')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('message') }}</p>
+              }
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Note</label>
+              <select formControlName="rating"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="1">1 étoile</option>
+                <option value="2">2 étoiles</option>
+                <option value="3">3 étoiles</option>
+                <option value="4">4 étoiles</option>
+                <option value="5">5 étoiles</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Catégorie</label>
+              <select formControlName="category"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="bug">Bug</option>
+                <option value="amelioration">Amélioration</option>
+                <option value="question">Question</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Statut</label>
+              <select formControlName="status"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="nouveau">Nouveau</option>
+                <option value="en_cours">En cours</option>
+                <option value="resolu">Résolu</option>
+              </select>
+            </div>
+            <div class="flex justify-end space-x-3 pt-4">
+              <button type="button" (click)="closeModals()"
+                      class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg">
+                Annuler
+              </button>
+              <button type="submit"
+                      class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg">
+                Créer
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Modale de modification de feedback -->
+  @if (showEditModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        <div class="inline-block w-full max-w-md p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Modifier le feedback</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <form [formGroup]="feedbackForm" (ngSubmit)="updateFeedback()" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nom d'utilisateur</label>
+              <input formControlName="userName" type="text"
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('userName')">
+              @if (isFieldInvalid('userName')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('userName') }}</p>
+              }
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+              <textarea formControlName="message" rows="4"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        [class.border-red-500]="isFieldInvalid('message')"></textarea>
+              @if (isFieldInvalid('message')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('message') }}</p>
+              }
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Note</label>
+              <select formControlName="rating"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="1">1 étoile</option>
+                <option value="2">2 étoiles</option>
+                <option value="3">3 étoiles</option>
+                <option value="4">4 étoiles</option>
+                <option value="5">5 étoiles</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Catégorie</label>
+              <select formControlName="category"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="bug">Bug</option>
+                <option value="amelioration">Amélioration</option>
+                <option value="question">Question</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Statut</label>
+              <select formControlName="status"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="nouveau">Nouveau</option>
+                <option value="en_cours">En cours</option>
+                <option value="resolu">Résolu</option>
+              </select>
+            </div>
+            <div class="flex justify-end space-x-3 pt-4">
+              <button type="button" (click)="closeModals()"
+                      class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg">
+                Annuler
+              </button>
+              <button type="submit"
+                      class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg">
+                Modifier
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Modale de suppression de feedback -->
+  @if (showDeleteModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        <div class="inline-block w-full max-w-md p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Supprimer le feedback</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="mb-6">
+            <div class="flex items-center space-x-4 mb-4">
+              <div class="p-3 bg-red-100 rounded-full">
+                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold text-gray-900">Confirmer la suppression</h4>
+                <p class="text-gray-600">Cette action est irréversible</p>
+              </div>
+            </div>
+            @if (selectedFeedback()) {
+              <div class="bg-gray-50 rounded-lg p-4">
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span class="text-gray-500">Utilisateur:</span>
+                    <span class="font-medium text-gray-900">{{ selectedFeedback()!.userName }}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-500">Note:</span>
+                    <span class="font-medium text-gray-900">{{ selectedFeedback()!.rating }}/5</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-500">Catégorie:</span>
+                    <span class="font-medium text-gray-900">{{ selectedFeedback()!.category }}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-500">Statut:</span>
+                    <span class="font-medium text-gray-900">{{ selectedFeedback()!.status }}</span>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <span class="text-gray-500">Message:</span>
+                  <p class="text-gray-900 text-sm mt-1">{{ selectedFeedback()!.message }}</p>
+                </div>
+              </div>
+            }
+          </div>
+          <div class="flex justify-end space-x-3">
+            <button (click)="closeModals()"
+                    class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg">
+              Annuler
+            </button>
+            <button (click)="deleteFeedbackFromModal()"
+                    class="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg">
+              Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Modale de visualisation de feedback -->
+  @if (showViewModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        <div class="inline-block w-full max-w-lg p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Détails du feedback</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          @if (selectedFeedback()) {
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Utilisateur</label>
+                  <p class="text-gray-900">{{ selectedFeedback()!.userName }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Note</label>
+                  <div class="flex">
+                    @for (star of getStars(selectedFeedback()!.rating); track $index) {
+                      <span class="text-yellow-400">{{ star }}</span>
+                    }
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Catégorie</label>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
+                        [class]="getCategoryColor(selectedFeedback()!.category)">
+                    {{ selectedFeedback()!.category }}
+                  </span>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Statut</label>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
+                        [class]="getStatusColor(selectedFeedback()!.status)">
+                    {{ selectedFeedback()!.status }}
+                  </span>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                  <p class="text-gray-900">{{ formatDate(selectedFeedback()!.date) }}</p>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                <p class="text-gray-900 bg-gray-50 rounded-lg p-3">{{ selectedFeedback()!.message }}</p>
+              </div>
+            </div>
+            <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200">
+              <button (click)="closeModals()" class="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                Fermer
+              </button>
+              <button (click)="openEditModal(selectedFeedback()!)" class="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:shadow-md transition-all">
+                Modifier
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

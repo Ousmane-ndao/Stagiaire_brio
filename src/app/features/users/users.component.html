@@ -1,0 +1,649 @@
+<div class="space-y-6">
+  <!-- En-tête -->
+  <div class="bg-gradient-to-r from-background to-secondary rounded-2xl p-6 shadow-lg border border-border">
+    <div class="flex items-center justify-between">
+      <!-- Côté gauche - Titre et description -->
+      <div class="flex items-center space-x-4">
+        <div class="p-3 bg-primary rounded-xl">
+          <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-foreground font-poppins tracking-tight">Gestion des Utilisateurs</h1>
+          <p class="text-lg text-muted font-inter">Gérez vos utilisateurs avec efficacité</p>
+        </div>
+      </div>
+
+      <!-- Côté droit - Actions -->
+      <div class="flex items-center space-x-4">
+        <!-- Barre de recherche -->
+        <div class="relative">
+          <input type="text" placeholder="Rechercher un utilisateur..." 
+                 class="pl-10 pr-4 py-3 w-80 border border-border rounded-xl text-foreground placeholder-muted focus:ring-2 focus:ring-primary focus:border-transparent">
+          <svg class="w-5 h-5 text-muted absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+        
+        <!-- Boutons d'action -->
+        <div class="flex items-center gap-3">
+          <!-- Bouton Exporter -->
+          <button 
+            (click)="exportData()" 
+            class="px-4 py-3 bg-secondary text-foreground rounded-xl font-semibold flex items-center shadow-md hover:shadow-lg transition-shadow"
+          >
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            Exporter
+          </button>
+          
+          <!-- Bouton Nouvel Utilisateur -->
+          <button (click)="openCreateModal()" class="px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold text-lg flex items-center shadow-md">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            </svg>
+            Nouvel Utilisateur
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistiques rapides -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">Total utilisateurs</p>
+          <p class="text-xl font-bold text-foreground font-poppins">{{ users().length }}</p>
+        </div>
+        <div class="p-2 bg-blue-500 rounded-xl">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+12.5%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">Utilisateurs actifs</p>
+          <p class="text-xl font-bold text-foreground font-poppins">{{ getActiveUsersCount() }}</p>
+        </div>
+        <div class="p-2 bg-green-500 rounded-xl">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+8.2%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">Nouveaux ce mois</p>
+          <p class="text-xl font-bold text-foreground font-poppins">{{ getNewUsersThisMonth() }}</p>
+        </div>
+        <div class="p-2 bg-purple-500 rounded-xl">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-green-600 font-semibold">+15.3%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-base text-muted font-inter mb-2">En attente</p>
+          <p class="text-xl font-bold text-foreground font-poppins">{{ getPendingUsersCount() }}</p>
+        </div>
+        <div class="p-2 bg-red-500 rounded-xl">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center">
+        <span class="text-sm text-red-600 font-semibold">-5.2%</span>
+        <span class="text-sm text-muted ml-2">vs mois dernier</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre de recherche et filtres -->
+  <div class="bg-background rounded-xl p-8 shadow-lg border border-border">
+    <div class="flex flex-col sm:flex-row gap-4">
+      <div class="flex-1">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input
+            type="text"
+            [(ngModel)]="searchTerm"
+            placeholder="Rechercher par nom, email ou téléphone..."
+            class="w-full pl-10 pr-4 py-3 border border-border rounded-xl text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <select [(ngModel)]="selectedRole" class="px-4 py-3 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary">
+          <option value="all">Tous les rôles</option>
+          <option value="admin">Administrateur</option>
+          <option value="opérateur">Opérateur</option>
+          <option value="superviseur">Superviseur</option>
+        </select>
+        <select [(ngModel)]="selectedStatus" class="px-4 py-3 border border-border rounded-xl text-foreground focus:outline-none focus:ring-2 focus:ring-primary">
+          <option value="all">Tous les statuts</option>
+          <option value="actif">Actif</option>
+          <option value="inactif">Inactif</option>
+          <option value="en_attente">En attente</option>
+        </select>
+        <button class="px-6 py-3 bg-secondary text-foreground rounded-xl font-semibold text-lg flex items-center shadow-md">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z"></path>
+          </svg>
+          Filtres
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tableau des utilisateurs -->
+  <div class="bg-background rounded-xl shadow-lg border border-border overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-secondary">
+          <tr>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">
+              <input type="checkbox" class="rounded border-border text-primary focus:ring-primary">
+            </th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Utilisateur</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Rôle</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Statut</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Dernière connexion</th>
+            <th class="px-6 py-4 text-left text-xs font-medium text-muted uppercase tracking-wider">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="bg-background divide-y divide-border">
+          @for (user of filteredUsers(); track user.id) {
+            <tr class="hover:bg-secondary transition-colors duration-200">
+              <td class="px-6 py-4 whitespace-nowrap">
+                <input type="checkbox" class="rounded border-border text-primary focus:ring-primary">
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex items-center">
+                  <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-4">
+                    <span class="text-primary-foreground font-semibold text-sm">
+                      {{ user.prenom.charAt(0) }}{{ user.nom.charAt(0) }}
+                    </span>
+                  </div>
+                  <div>
+                    <div class="text-sm font-medium text-foreground">{{ user.prenom }} {{ user.nom }}</div>
+                    <div class="text-sm text-muted">{{ user.email }}</div>
+                    <div class="text-sm text-muted">{{ user.telephone }}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
+                      [class.bg-primary]="user.role === 'admin'"
+                      [class.text-primary-foreground]="user.role === 'admin'"
+                      [class.bg-accent]="user.role === 'opérateur'"
+                      [class.text-primary-foreground]="user.role === 'opérateur'"
+                      [class.bg-primary-glow]="user.role === 'superviseur'"
+                      [class.text-primary-foreground]="user.role === 'superviseur'">
+                  {{ user.role }}
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
+                      [class.bg-primary]="user.statut === 'actif'"
+                      [class.text-primary-foreground]="user.statut === 'actif'"
+                      [class.bg-destructive]="user.statut === 'inactif'"
+                      [class.text-primary-foreground]="user.statut === 'inactif'"
+                      [class.bg-accent]="user.statut === 'en_attente'"
+                      [class.text-primary-foreground]="user.statut === 'en_attente'">
+                  <div class="w-1.5 h-1.5 rounded-full mr-1.5"
+                       [class.bg-primary-foreground]="user.statut === 'actif'"
+                       [class.bg-primary-foreground]="user.statut === 'inactif'"
+                       [class.bg-primary-foreground]="user.statut === 'en_attente'"></div>
+                  {{ user.statut }}
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-muted">
+                {{ formatDate(user.derniereConnexion) }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                <div class="flex items-center space-x-2">
+                  <button (click)="viewUser(user)" class="text-primary" title="Voir détails">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                  </button>
+                  <button (click)="openEditModal(user)" class="text-primary" title="Modifier">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                  </button>
+                  <button (click)="openDeleteModal(user)" class="text-destructive" title="Supprimer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="bg-secondary px-6 py-4 flex items-center justify-between border-t border-border">
+      <div class="flex items-center">
+        <p class="text-sm text-muted">
+          Affichage de <span class="font-medium text-foreground">{{ (currentPage() - 1) * pageSize() + 1 }}</span> à 
+          <span class="font-medium text-foreground">{{ Math.min(currentPage() * pageSize(), filteredUsers().length) }}</span> sur 
+          <span class="font-medium text-foreground">{{ filteredUsers().length }}</span> résultats
+        </p>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button 
+          (click)="previousPage()" 
+          [disabled]="currentPage() === 1"
+          class="px-3 py-2 text-sm font-medium text-muted bg-background border border-border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Précédent
+        </button>
+        
+        @for (page of getPageNumbers(); track page) {
+          <button 
+            (click)="goToPage(page)"
+            [class]="'px-3 py-2 text-sm font-medium rounded-lg'"
+            [class.bg-primary]="page === currentPage()"
+            [class.text-primary-foreground]="page === currentPage()"
+            [class.bg-background]="page !== currentPage()"
+            [class.text-foreground]="page !== currentPage()"
+            [class.border]="page !== currentPage()"
+            [class.border-border]="page !== currentPage()"
+          >
+            {{ page }}
+          </button>
+        }
+        
+        <button 
+          (click)="nextPage()" 
+          [disabled]="currentPage() === totalPages()"
+          class="px-3 py-2 text-sm font-medium text-muted bg-background border border-border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Suivant
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale de création d'utilisateur -->
+  @if (showCreateModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        
+        <div class="inline-block w-full max-w-md p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Nouvel utilisateur</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          
+          <form [formGroup]="userForm" (ngSubmit)="createUser()" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Prénom</label>
+              <input formControlName="prenom" type="text" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('prenom')">
+              @if (isFieldInvalid('prenom')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('prenom') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+              <input formControlName="nom" type="text" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('nom')">
+              @if (isFieldInvalid('nom')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('nom') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input formControlName="email" type="email" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('email')">
+              @if (isFieldInvalid('email')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('email') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+              <input formControlName="telephone" type="tel" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('telephone')">
+              @if (isFieldInvalid('telephone')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('telephone') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Rôle</label>
+              <select formControlName="role" 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="opérateur">Opérateur</option>
+                <option value="superviseur">Superviseur</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Statut</label>
+              <select formControlName="statut" 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="actif">Actif</option>
+                <option value="inactif">Inactif</option>
+                <option value="en_attente">En attente</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+              <input formControlName="password" type="password" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('password')">
+              @if (isFieldInvalid('password')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('password') }}</p>
+              }
+            </div>
+            
+            <div class="flex justify-end space-x-3 pt-4">
+              <button type="button" (click)="closeModals()" 
+                      class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg">
+                Annuler
+              </button>
+              <button type="submit" 
+                      class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg">
+                Créer
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Modale de modification d'utilisateur -->
+  @if (showEditModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        
+        <div class="inline-block w-full max-w-md p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Modifier l'utilisateur</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          
+          <form [formGroup]="userForm" (ngSubmit)="updateUser()" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Prénom</label>
+              <input formControlName="prenom" type="text" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('prenom')">
+              @if (isFieldInvalid('prenom')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('prenom') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+              <input formControlName="nom" type="text" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('nom')">
+              @if (isFieldInvalid('nom')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('nom') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input formControlName="email" type="email" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('email')">
+              @if (isFieldInvalid('email')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('email') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+              <input formControlName="telephone" type="tel" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     [class.border-red-500]="isFieldInvalid('telephone')">
+              @if (isFieldInvalid('telephone')) {
+                <p class="text-red-500 text-xs mt-1">{{ getFieldError('telephone') }}</p>
+              }
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Rôle</label>
+              <select formControlName="role" 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="opérateur">Opérateur</option>
+                <option value="superviseur">Superviseur</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Statut</label>
+              <select formControlName="statut" 
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="actif">Actif</option>
+                <option value="inactif">Inactif</option>
+                <option value="en_attente">En attente</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nouveau mot de passe (optionnel)</label>
+              <input formControlName="password" type="password" 
+                     class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <p class="text-gray-500 text-xs mt-1">Laissez vide pour conserver le mot de passe actuel</p>
+            </div>
+            
+            <div class="flex justify-end space-x-3 pt-4">
+              <button type="button" (click)="closeModals()" 
+                      class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg">
+                Annuler
+              </button>
+              <button type="submit" 
+                      class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg">
+                Modifier
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Modale de suppression d'utilisateur -->
+  @if (showDeleteModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        
+        <div class="inline-block w-full max-w-md p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Supprimer l'utilisateur</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="mb-6">
+            <p class="text-sm text-gray-600 mb-4">
+              Êtes-vous sûr de vouloir supprimer l'utilisateur 
+              <span class="font-semibold text-gray-900">{{ selectedUser()?.prenom }} {{ selectedUser()?.nom }}</span> ?
+            </p>
+            <p class="text-xs text-red-600 bg-red-50 p-3 rounded-lg">
+              ⚠️ Cette action est irréversible et supprimera définitivement toutes les données de l'utilisateur.
+            </p>
+          </div>
+          
+          <div class="flex justify-end space-x-3">
+            <button (click)="closeModals()" 
+                    class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg">
+              Annuler
+            </button>
+            <button (click)="deleteUserFromModal()" 
+                    class="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg">
+              Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Modale de détails utilisateur -->
+  @if (showViewModal()) {
+    <div class="fixed inset-0 z-50 overflow-y-auto">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" (click)="closeModals()"></div>
+        
+        <div class="inline-block w-full max-w-lg p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-medium text-gray-900 font-poppins">Détails de l'utilisateur</h3>
+            <button (click)="closeModals()" class="text-gray-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          
+          @if (selectedUser()) {
+            <div class="space-y-6">
+              <!-- Avatar et informations principales -->
+              <div class="flex items-center space-x-4">
+                <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center">
+                  <span class="text-primary-foreground font-bold text-xl">
+                    {{ selectedUser()!.prenom.charAt(0) }}{{ selectedUser()!.nom.charAt(0) }}
+                  </span>
+                </div>
+                <div>
+                  <h4 class="text-xl font-semibold text-gray-900">{{ selectedUser()!.prenom }} {{ selectedUser()!.nom }}</h4>
+                  <p class="text-gray-600">{{ selectedUser()!.email }}</p>
+                </div>
+              </div>
+
+              <!-- Informations détaillées -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Prénom</label>
+                  <p class="text-gray-900">{{ selectedUser()!.prenom }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+                  <p class="text-gray-900">{{ selectedUser()!.nom }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                  <p class="text-gray-900">{{ selectedUser()!.email }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+                  <p class="text-gray-900">{{ selectedUser()!.telephone }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Rôle</label>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
+                        [class.bg-primary]="selectedUser()!.role === 'admin'"
+                        [class.text-primary-foreground]="selectedUser()!.role === 'admin'"
+                        [class.bg-accent]="selectedUser()!.role === 'opérateur'"
+                        [class.text-primary-foreground]="selectedUser()!.role === 'opérateur'"
+                        [class.bg-primary-glow]="selectedUser()!.role === 'superviseur'"
+                        [class.text-primary-foreground]="selectedUser()!.role === 'superviseur'">
+                    {{ selectedUser()!.role }}
+                  </span>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Statut</label>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
+                        [class.bg-primary]="selectedUser()!.statut === 'actif'"
+                        [class.text-primary-foreground]="selectedUser()!.statut === 'actif'"
+                        [class.bg-destructive]="selectedUser()!.statut === 'inactif'"
+                        [class.text-primary-foreground]="selectedUser()!.statut === 'inactif'"
+                        [class.bg-accent]="selectedUser()!.statut === 'en_attente'"
+                        [class.text-primary-foreground]="selectedUser()!.statut === 'en_attente'">
+                    <div class="w-1.5 h-1.5 rounded-full mr-1.5"
+                         [class.bg-primary-foreground]="selectedUser()!.statut === 'actif'"
+                         [class.bg-primary-foreground]="selectedUser()!.statut === 'inactif'"
+                         [class.bg-primary-foreground]="selectedUser()!.statut === 'en_attente'"></div>
+                    {{ selectedUser()!.statut }}
+                  </span>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Date de création</label>
+                  <p class="text-gray-900">{{ formatDate(selectedUser()!.dateCreation) }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Dernière connexion</label>
+                  <p class="text-gray-900">{{ formatDate(selectedUser()!.derniereConnexion) }}</p>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200">
+                <button (click)="closeModals()" class="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                  Fermer
+                </button>
+                <button (click)="openEditModal(selectedUser()!)" class="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:shadow-md transition-all">
+                  Modifier
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

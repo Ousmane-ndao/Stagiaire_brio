@@ -1,0 +1,241 @@
+<div class="min-h-screen flex">
+  <!-- Section gauche - Formulaire (50% de la largeur) -->
+  <div class="w-1/2 flex flex-col relative bg-white">
+    <!-- Header avec logo -->
+    <div class="absolute top-0 left-0 right-0 p-8">
+      <div class="flex items-center">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center mr-3 bg-blue-600">
+          <span class="text-white font-bold text-lg">B</span>
+        </div>
+        <span class="text-xl font-semibold text-gray-900">BrioReward</span>
+      </div>
+    </div>
+
+    <!-- Contenu principal centré -->
+    <div class="flex-1 flex items-center justify-center px-12 py-20">
+      <div class="w-full max-w-md">
+        <!-- Titre -->
+        <div class="mb-10">
+          <h1 class="text-4xl font-bold mb-3 tracking-tight text-gray-900">Inscription</h1>
+          <p class="text-lg leading-relaxed text-gray-600">Créez votre compte administrateur</p>
+        </div>
+
+        <!-- Message d'erreur -->
+        <div *ngIf="errorMessage()" class="mb-6 p-4 rounded-lg" style="background-color: #FEF2F2; border: 1px solid #FECACA; color: #DC2626;">
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            {{ errorMessage() }}
+          </div>
+        </div>
+
+        <!-- Formulaire -->
+        <form (ngSubmit)="onSubmit()" class="space-y-8">
+          <!-- Prénom et Nom -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="prenom" class="block text-sm font-medium text-gray-700 mb-2">Prénom</label>
+              <input
+                id="prenom"
+                name="prenom"
+                type="text"
+                [(ngModel)]="prenom"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                placeholder="Votre prénom"
+              />
+            </div>
+            <div>
+              <label for="nom" class="block text-sm font-medium text-gray-700 mb-2">Nom</label>
+              <input
+                id="nom"
+                name="nom"
+                type="text"
+                [(ngModel)]="nom"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                placeholder="Votre nom"
+              />
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Adresse email</label>
+            <div class="relative">
+              <input
+                id="email"
+                name="email"
+                type="email"
+                [(ngModel)]="email"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                placeholder="votre@email.com"
+              />
+              <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mot de passe -->
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Mot de passe</label>
+            <div class="relative">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                [(ngModel)]="password"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                placeholder="••••••••••"
+              />
+              <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confirmation mot de passe -->
+          <div>
+            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">Confirmer le mot de passe</label>
+            <div class="relative">
+              <input
+                id="confirmPassword"
+                name="confirmPassword"
+                type="password"
+                [(ngModel)]="confirmPassword"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-900"
+                placeholder="••••••••••"
+              />
+              <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bouton d'inscription -->
+          <button
+            type="submit"
+            [disabled]="isLoading()"
+            class="w-full py-3 px-6 font-semibold text-lg rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 bg-blue-600 text-white hover:bg-blue-700"
+          >
+            <span *ngIf="!isLoading()" class="flex items-center justify-center">
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+              </svg>
+              S'inscrire
+            </span>
+            <span *ngIf="isLoading()" class="flex items-center justify-center">
+              <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              Inscription en cours...
+            </span>
+          </button>
+
+          <!-- Lien vers connexion -->
+          <div class="text-center pt-4">
+            <p class="text-sm text-gray-600">
+              Déjà un compte ? 
+              <button type="button" (click)="onLogin()" class="font-semibold text-blue-600 hover:underline transition-colors">Se connecter</button>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section droite - Interface mobile simulée (50% de la largeur) -->
+  <div class="w-1/2 flex flex-col relative overflow-hidden" style="background: linear-gradient(135deg, var(--primary) 0%, #2a2a2a 100%);">
+    <!-- Formes décoratives -->
+    <div class="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10" style="background-color: var(--primary-foreground); transform: translate(50%, -50%);"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 rounded-full opacity-5" style="background-color: var(--primary-foreground); transform: translate(-50%, 50%);"></div>
+    
+    <!-- Contenu de l'interface mobile -->
+    <div class="flex-1 flex flex-col justify-center items-center text-center p-16 relative z-10">
+      <!-- Simulation d'un téléphone -->
+      <div class="bg-black rounded-[2.5rem] p-3 w-80 h-[32rem] relative mb-12 shadow-2xl">
+        <!-- Barre de statut du téléphone -->
+        <div class="flex justify-between items-center px-6 py-3 text-white text-sm font-medium">
+          <span>9:41</span>
+          <div class="flex items-center space-x-1">
+            <div class="flex space-x-1">
+              <div class="w-1 h-1 bg-white rounded-full"></div>
+              <div class="w-1 h-1 bg-white rounded-full"></div>
+              <div class="w-1 h-1 bg-white rounded-full"></div>
+              <div class="w-1 h-1 bg-white rounded-full"></div>
+            </div>
+            <div class="w-6 h-3 border border-white rounded-sm ml-2">
+              <div class="w-full h-full bg-white rounded-sm"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenu de l'app -->
+        <div class="bg-gray-900 h-full rounded-[2rem] p-6 relative overflow-hidden">
+          <!-- Header de l'app -->
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-white text-lg font-bold">BrioReward</h3>
+            <div class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5v-5a7.5 7.5 0 00-15 0v5h5l-5 5-5-5h5v-5a7.5 7.5 0 0115 0v5z"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Contenu d'inscription -->
+          <div class="text-center">
+            <div class="w-20 h-20 bg-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+              <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+              </svg>
+            </div>
+            
+            <h4 class="text-white text-xl font-bold mb-4">Rejoignez l'équipe</h4>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+              Créez votre compte administrateur pour gérer la plateforme BrioReward et offrir la meilleure expérience à vos utilisateurs.
+            </p>
+            
+            <div class="space-y-3">
+              <div class="flex items-center text-gray-300 text-sm">
+                <svg class="w-4 h-4 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Accès complet à toutes les fonctionnalités
+              </div>
+              <div class="flex items-center text-gray-300 text-sm">
+                <svg class="w-4 h-4 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Gestion des utilisateurs et transactions
+              </div>
+              <div class="flex items-center text-gray-300 text-sm">
+                <svg class="w-4 h-4 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Rapports et statistiques avancés
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Texte de bienvenue -->
+      <div class="text-center max-w-lg">
+        <h2 class="text-6xl font-bold mb-6 leading-tight" style="color: var(--primary-foreground);">Rejoignez l'équipe</h2>
+        <p class="text-xl leading-relaxed opacity-90" style="color: var(--primary-foreground);">Créez votre compte administrateur et commencez à gérer votre plateforme BrioReward</p>
+      </div>
+    </div>
+  </div>
+</div>
